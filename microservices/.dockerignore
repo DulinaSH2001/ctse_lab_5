@@ -1,0 +1,16 @@
+target/
+.m2/
+.git/
+.gitignore
+*.md
+*.log
+.DS_Store
+node_modules/
+.vscode/
+.idea/
+*.iml
+.env
+.env.local
+.classpath
+.project
+.settings/
