@@ -1,5 +1,5 @@
 # Stage 1: Build stage
-FROM maven:3.8-openjdk-17 as builder
+FROM maven:3.8-openjdk-17 AS builder
 WORKDIR /app
 COPY pom.xml .
 COPY item-service/pom.xml ./item-service/
@@ -12,7 +12,7 @@ COPY . .
 RUN mvn clean package -DskipTests -pl api-gateway
 
 # Stage 2: Runtime stage
-FROM openjdk:17-jdk-slim
+FROM maven:3.8-openjdk-17
 WORKDIR /app
 COPY --from=builder /app/api-gateway/target/api-gateway-1.0.0.jar app.jar
 
